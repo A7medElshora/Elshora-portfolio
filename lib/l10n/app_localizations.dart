@@ -95,107 +95,167 @@ abstract class AppLocalizations {
     Locale('en')
   ];
 
-  /// No description provided for @appTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Ahmed ElSHORA Portfolio'**
+  /// The title of the application.
   String get appTitle;
 
-  /// No description provided for @aboutMeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'About Me'**
+  /// The title for the 'About Me' section.
   String get aboutMeTitle;
 
-  /// No description provided for @aboutMeContent.
-  ///
-  /// In en, this message translates to:
-  /// **'I am Ahmed ElSHORA, a passionate Flutter Developer based in Cairo, Egypt. Currently working at Tabibsoft Inc. since December 2024, I specialize in creating mobile and web applications using Flutter and Dart. With a B.S. in Information Technology from the Egyptian e-Learning University (2019-2023), I have developed a strong foundation in app development, including real-time chatting with WebSocket/SignalR, push notifications with Firebase (FCM), and deploying apps to the Google Play Store. My goal is to build intuitive and impactful solutions that enhance user experiences.'**
+  /// The content describing the developer in the 'About Me' section.
   String get aboutMeContent;
 
-  /// No description provided for @myProjectsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My Projects'**
+  /// The title for the 'My Projects' section.
   String get myProjectsTitle;
 
-  /// No description provided for @contactTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact Us'**
+  /// The title for the 'Contact Me' section.
   String get contactTitle;
 
-  /// No description provided for @downloadCV.
-  ///
-  /// In en, this message translates to:
-  /// **'Download CV'**
+  /// The label for the CV download button.
   String get downloadCV;
 
-  /// No description provided for @nameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
+  /// The label for the name input field.
   String get nameLabel;
 
-  /// No description provided for @emailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
+  /// The label for the email input field.
   String get emailLabel;
 
-  /// No description provided for @messageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Message'**
+  /// The label for the message input field.
   String get messageLabel;
 
-  /// No description provided for @sendMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Send Message'**
+  /// The label for the send message button.
   String get sendMessage;
 
-  /// No description provided for @messageSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Message sent successfully!'**
+  /// The success message when a message is sent.
   String get messageSent;
 
-  /// No description provided for @messageFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to send message.'**
+  /// The error message when a message fails to send.
   String get messageFailed;
 
-  /// No description provided for @viewProject.
-  ///
-  /// In en, this message translates to:
-  /// **'View Project'**
+  /// The label for the view project button.
   String get viewProject;
 
-  /// No description provided for @m3ashedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An educational app providing accessible learning resources in Arabic.'**
+  /// Short description for the M3ahed.com project.
   String get m3ashedDescription;
 
-  /// No description provided for @elGahribDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'App for biology education with videos, documents, and chat features.'**
+  /// Short description for the El-Gahrib in Biology project.
   String get elGahribDescription;
 
-  /// No description provided for @crmDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Internal app for TabibSoft to manage tasks and operations.'**
+  /// Short description for the CRM project.
   String get crmDescription;
 
-  /// No description provided for @egyHealthDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A medical tourism app enhancing healthcare accessibility.'**
+  /// Short description for the Egy Health Trip project.
   String get egyHealthDescription;
+
+  /// Short description for the Bio_Mahmoud_Eid project.
+  String get bioMahmoudDescription;
+
+  /// Short description for the Doctory Clinic project.
+  String get doctoryClinicDescription;
+
+  /// Short description for the Baby Hub project.
+  String get babyHubDescription;
+
+  /// Short description for the El Najar project.
+  String get elNajarDescription;
+
+  /// Short description for the Spectra project.
+  String get spectraDescription;
+
+  /// Short description for the Stranger Biology project.
+  String get strangerBiologyDescription;
+
+  /// Short description for the Shifa Call project.
+  String get shifaCallDescription;
+
+  /// Short description for the Doctors Shifa Call project.
+  String get doctorsShifaCallDescription;
+
+  /// Short description for the Graduation Project (Tilapia ML).
+  String get graduationProjectDescription;
+
+  /// Long description for the M3ahed.com project.
+  String get m3ashedLongDescription;
+
+  /// Long description for the El-Gahrib in Biology project.
+  String get elGahribLongDescription;
+
+  /// Long description for the Egy Health Trip project.
+  String get egyHealthLongDescription;
+
+  /// Long description for the Bio_Mahmoud_Eid project.
+  String get bioMahmoudLongDescription;
+
+  /// Long description for the CRM project.
+  String get crmLongDescription;
+
+  /// Long description for the Doctory Clinic project.
+  String get doctoryClinicLongDescription;
+
+  /// Long description for the Baby Hub project.
+  String get babyHubLongDescription;
+
+  /// Long description for the El Najar project.
+  String get elNajarLongDescription;
+
+  /// Long description for the Spectra project.
+  String get spectraLongDescription;
+
+  /// Long description for the Stranger Biology project.
+  String get strangerBiologyLongDescription;
+
+  /// Long description for the Shifa Call project.
+  String get shifaCallLongDescription;
+
+  /// Long description for the Doctors Shifa Call project.
+  String get doctorsShifaCallLongDescription;
+
+  /// Long description for the Graduation Project (Tilapia ML).
+  String get graduationProjectLongDescription;
+
+  /// Details for the M3ahed.com project (technologies and features).
+  String get m3ashedDetails;
+
+  /// Details for the El-Gahrib in Biology project (technologies and features).
+  String get elGahribDetails;
+
+  /// Details for the CRM project (technologies and features).
+  String get crmDetails;
+
+  /// Details for the Egy Health Trip project (technologies and features).
+  String get egyHealthDetails;
+
+  /// Details for the Doctory Clinic project (technologies and features).
+  String get doctoryClinicDetails;
+
+  /// Details for the Baby Hub project (technologies and features).
+  String get babyHubDetails;
+
+  /// Details for the El Najar project (technologies and features).
+  String get elNajarDetails;
+
+  /// Details for the Spectra project (technologies and features).
+  String get spectraDetails;
+
+  /// Details for the Stranger Biology project (technologies and features).
+  String get strangerBiologyDetails;
+
+  /// Details for the Shifa Call project (technologies and features).
+  String get shifaCallDetails;
+
+  /// Details for the Doctors Shifa Call project (technologies and features).
+  String get doctorsShifaCallDetails;
+
+  /// Details for the Graduation Project (Tilapia ML) (technologies and features).
+  String get graduationProjectDetails;
+
+  /// The label for the project details section.
+  String get projectDetails;
+
+  /// The label for light mode theme.
+  String get lightMode;
+
+  /// The label for dark mode theme.
+  String get darkMode;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -214,18 +274,17 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar': return AppLocalizationsAr();
-    case 'en': return AppLocalizationsEn();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

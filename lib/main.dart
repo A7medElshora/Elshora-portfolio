@@ -60,6 +60,8 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  bool get isSwitching => _isSwitching; // Added getter for isSwitching
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -252,7 +254,7 @@ class _PortfolioPageState extends State<PortfolioPage> with SingleTickerProvider
   }
 
   static void _launchCV() async {
-    const url = 'https://drive.google.com/uc?export=download&id=1jVG_iF4HrtiGmrYem7P59KBIeFgz0nug';
+    const url = 'https://drive.google.com/file/d/18Mm_509fDsNvbPDBDAaQUmJWWwtYOS5K/view?usp=drive_link';
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
