@@ -656,19 +656,19 @@ class _AboutMeState extends State<AboutMe> with SingleTickerProviderStateMixin {
                                       _launchSocialMedia('https://wa.me/+201050815073');
                                     }, tooltip: 'WhatsApp'),
                                     socialIcon('assets/images/facebook.png', () {
-                                      _launchSocialMedia('https://facebook.com/your_profile');
+                                      _launchSocialMedia('https://www.facebook.com/share/1BepGU6n1R/');
                                     }, tooltip: 'Facebook'),
                                     socialIcon('assets/images/instagram.png', () {
-                                      _launchSocialMedia('https://instagram.com/your_profile');
+                                      _launchSocialMedia('https://www.instagram.com/elshora__?igsh=Y3pqM2x3cDgwbmQy');
                                     }, tooltip: 'Instagram'),
                                     socialIcon('assets/images/linkedin.png', () {
-                                      _launchSocialMedia('https://linkedin.com/in/your_profile');
+                                      _launchSocialMedia('https://www.linkedin.com/in/ahmed-elshora-a445aa20b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app');
                                     }, tooltip: 'LinkedIn'),
                                     socialIcon('assets/images/github.png', () {
                                       _launchSocialMedia('https://github.com/A7medElshora/');
                                     }, tooltip: 'GitHub'),
                                     socialIcon('assets/images/twitter.png', () {
-                                      _launchSocialMedia('https://x.com/your_profile');
+                                      _launchSocialMedia('https://x.com/AhmedElhora?t=WP4O_r93lJaFxdSyNqAmyQ&s=09');
                                     }, tooltip: 'Twitter'),
                                   ],
                                 ),
