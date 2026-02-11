@@ -129,7 +129,8 @@ This program provides accessible learning resources, covering diverse subjects t
 final List<Project> publishedProjects = [
   Project(
     name: 'M3ahed.com',
-    link: 'https://play.google.com/store/apps/details?id=com.muzamna.m3ahd&pli=1',
+    link:
+        'https://play.google.com/store/apps/details?id=com.muzamna.m3ahd&pli=1',
     imageAssets: [
       'assets/images/m3ahed_ (1).png',
       'assets/images/m3ahed_ (2).png',
@@ -142,7 +143,8 @@ final List<Project> publishedProjects = [
   ),
   Project(
     name: 'El-Gahrib in Biology',
-    link: 'https://play.google.com/store/apps/details?id=com.tabibsoft.hesham_osman.stranger_in_biology&pcampaignid=web_share',
+    link:
+        'https://play.google.com/store/apps/details?id=com.tabibsoft.hesham_osman.stranger_in_biology&pcampaignid=web_share',
     imageAssets: [
       'assets/images/elghareb (1).png',
       'assets/images/elghareb (2).png',
@@ -157,7 +159,8 @@ final List<Project> publishedProjects = [
   ),
   Project(
     name: 'Egy Health Trip',
-    link: 'https://play.google.com/store/apps/details?id=com.tabibsoft.egyhealthtrip',
+    link:
+        'https://play.google.com/store/apps/details?id=com.tabibsoft.egyhealthtrip',
     imageAssets: [
       'assets/images/egyHealth (1).png',
       'assets/images/egyHealth (2).png',
@@ -171,7 +174,8 @@ final List<Project> publishedProjects = [
   ),
   Project(
     name: 'Bio_Mahmoud_Eid',
-    link: 'https://play.google.com/store/apps/details?id=com.tabibsoft.elbiology&pcampaignid=web_share',
+    link:
+        'https://play.google.com/store/apps/details?id=com.tabibsoft.elbiology&pcampaignid=web_share',
     imageAssets: [
       'assets/images/mahmoudEid (1).png',
       'assets/images/mahmoudEid (2).png',
@@ -196,10 +200,10 @@ final List<Project> publishedProjects = [
     ],
     published: true,
   ),
-  // إضافة Shifa Call كمشروع منشور مع الرابط الجديد
   Project(
     name: 'Shifa Call',
-    link: 'https://play.google.com/store/apps/details?id=com.tabibsoft.shifaCall_patients',
+    link:
+        'https://play.google.com/store/apps/details?id=com.tabibsoft.shifaCall_patients',
     imageAssets: [
       'assets/images/shifaPatient (1).png',
       'assets/images/shifaPatient (2).png',
@@ -210,6 +214,20 @@ final List<Project> publishedProjects = [
       'assets/images/shifaPatient (7).png',
       'assets/images/shifaPatient (8).png',
       'assets/images/shifaPatient (9).png',
+    ],
+    published: true,
+  ),
+  Project(
+    name: 'Doctors Shifa Call',
+    link:
+        'https://play.google.com/store/apps/details?id=com.tabibsoft.shifa_doctors',
+    imageAssets: [
+      'assets/images/shifadoctors (1).png',
+      'assets/images/shifadoctors (2).png',
+      'assets/images/shifadoctors (3).png',
+      'assets/images/shifadoctors (4).png',
+      'assets/images/shifadoctors (5).png',
+      'assets/images/shifadoctors (6).png',
     ],
     published: true,
   ),
@@ -256,18 +274,7 @@ final List<Project> devProjects = [
     ],
     published: false,
   ),
-  Project(
-    name: 'Doctors Shifa Call',
-    imageAssets: [
-      'assets/images/shifadoctors (1).png',
-      'assets/images/shifadoctors (2).png',
-      'assets/images/shifadoctors (3).png',
-      'assets/images/shifadoctors (4).png',
-      'assets/images/shifadoctors (5).png',
-      'assets/images/shifadoctors (6).png',
-    ],
-    published: false,
-  ),
+
   Project(
     name: 'Graduation Project (Tilapia ML)',
     imageAssets: [
@@ -312,19 +319,33 @@ class MyProjects extends StatelessWidget {
     final displayCount = projects.length > 6 ? 6 : projects.length;
 
     // responsive grid columns for the compact list (on page)
-    final crossCount = screenWidth >= 1200 ? 3 : screenWidth >= 800 ? 2 : 1;
-    final childAspectRatio = screenWidth > 1200 ? 1.05 : screenWidth > 800 ? 1.05 : 0.95;
+    final crossCount = screenWidth >= 1200
+        ? 3
+        : screenWidth >= 800
+            ? 2
+            : 1;
+    final childAspectRatio = screenWidth > 1200
+        ? 1.05
+        : screenWidth > 800
+            ? 1.05
+            : 0.95;
 
     return Container(
       padding: EdgeInsets.all(screenWidth * 0.03),
-      color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF0B1020) : const Color(0xFFF4F6FF),
+      color: Theme.of(context).brightness == Brightness.dark
+          ? const Color(0xFF0B1020)
+          : const Color(0xFFF4F6FF),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n?.myProjectsTitle ?? 'Projects',
             style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                  fontSize: screenWidth > 800 ? 32 : screenWidth > 600 ? 28 : 24,
+                  fontSize: screenWidth > 800
+                      ? 32
+                      : screenWidth > 600
+                          ? 28
+                          : 24,
                   fontWeight: FontWeight.bold,
                 ),
           ),
@@ -377,13 +398,14 @@ class MyProjects extends StatelessWidget {
         context: context,
         builder: (context) {
           return Dialog(
-            insetPadding: EdgeInsets.symmetric(horizontal: screenWidth * 0.06, vertical: screenHeight * 0.04),
+            insetPadding: EdgeInsets.symmetric(
+                horizontal: screenWidth * 0.06, vertical: screenHeight * 0.04),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: 1200,
                 maxHeight: screenHeight * 0.9,
               ),
-              child: AllProjectsContent(useDraggable: false),
+              child: const AllProjectsContent(useDraggable: false),
             ),
           );
         },
@@ -426,7 +448,8 @@ class ProjectCard extends StatelessWidget {
       onTap: () => _showProjectDetails(context),
       child: Card(
         elevation: 6,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(screenWidth * 0.03)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(screenWidth * 0.03)),
         child: Padding(
           padding: EdgeInsets.all(screenWidth * 0.03),
           child: Column(
@@ -468,7 +491,11 @@ class ProjectCard extends StatelessWidget {
               Text(
                 project.name,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontSize: screenWidth > 800 ? 20 : screenWidth > 600 ? 18 : 16,
+                      fontSize: screenWidth > 800
+                          ? 20
+                          : screenWidth > 600
+                              ? 18
+                              : 16,
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -476,7 +503,11 @@ class ProjectCard extends StatelessWidget {
               Text(
                 project.getShortDescription(l10n),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: screenWidth > 800 ? 15 : screenWidth > 600 ? 14 : 13,
+                      fontSize: screenWidth > 800
+                          ? 15
+                          : screenWidth > 600
+                              ? 14
+                              : 13,
                       color: Colors.grey[700],
                     ),
                 maxLines: 2, // النص لا يزيد عن سطرين
@@ -527,7 +558,8 @@ class AllProjectsSheet extends StatelessWidget {
       minChildSize: 0.45,
       maxChildSize: 0.95,
       builder: (context, scrollController) {
-        return AllProjectsContent(useDraggable: true, externalController: scrollController);
+        return AllProjectsContent(
+            useDraggable: true, externalController: scrollController);
       },
     );
   }
@@ -538,7 +570,8 @@ class AllProjectsContent extends StatelessWidget {
   final bool useDraggable;
   final ScrollController? externalController;
 
-  const AllProjectsContent({super.key, this.useDraggable = true, this.externalController});
+  const AllProjectsContent(
+      {super.key, this.useDraggable = true, this.externalController});
 
   @override
   Widget build(BuildContext context) {
@@ -547,7 +580,13 @@ class AllProjectsContent extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
 
     // responsive و "أقصى 3 كروت في الصف"
-    final crossCount = screenWidth >= 1000 ? 3 : screenWidth >= 700 ? 3 : screenWidth >= 600 ? 2 : 1;
+    final crossCount = screenWidth >= 1000
+        ? 3
+        : screenWidth >= 700
+            ? 3
+            : screenWidth >= 600
+                ? 2
+                : 1;
 
     // تأكد أن crossCount لا يتجاوز 3
     final int effectiveCrossCount = crossCount.clamp(1, 3);
@@ -562,8 +601,11 @@ class AllProjectsContent extends StatelessWidget {
 
     final container = Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark ? Colors.grey[900] : Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(screenWidth * 0.04)),
+        color: Theme.of(context).brightness == Brightness.dark
+            ? Colors.grey[900]
+            : Colors.white,
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(screenWidth * 0.04)),
       ),
       child: Column(
         children: [
@@ -600,9 +642,13 @@ class AllProjectsContent extends StatelessWidget {
           Expanded(
             child: GridView.builder(
               controller: useDraggable ? externalController : null,
-              physics: useDraggable ? const AlwaysScrollableScrollPhysics() : const BouncingScrollPhysics(),
+              physics: useDraggable
+                  ? const AlwaysScrollableScrollPhysics()
+                  : const BouncingScrollPhysics(),
               shrinkWrap: !useDraggable,
-              padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.03, vertical: screenHeight * 0.02),
+              padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth * 0.03,
+                  vertical: screenHeight * 0.02),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: effectiveCrossCount,
                 childAspectRatio: childAspectRatio,
@@ -658,7 +704,8 @@ class ProjectDetailsSheet extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               color: isDark ? Colors.grey[900] : Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(screenWidth * 0.04)),
+              borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(screenWidth * 0.04)),
             ),
             child: SingleChildScrollView(
               controller: scrollController,
@@ -675,7 +722,10 @@ class ProjectDetailsSheet extends StatelessWidget {
                         Flexible(
                           child: Text(
                             project.name,
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   fontSize: screenWidth > 600 ? 24 : 20,
                                 ),
@@ -688,7 +738,6 @@ class ProjectDetailsSheet extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   if (project.imageAssets.isNotEmpty)
                     CarouselSlider(
                       options: CarouselOptions(
@@ -701,20 +750,26 @@ class ProjectDetailsSheet extends StatelessWidget {
                       items: project.imageAssets.map((asset) {
                         return Builder(builder: (BuildContext context) {
                           return Container(
-                            margin: EdgeInsets.symmetric(horizontal: screenWidth * 0.015),
+                            margin: EdgeInsets.symmetric(
+                                horizontal: screenWidth * 0.015),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(screenWidth * 0.03),
+                              borderRadius:
+                                  BorderRadius.circular(screenWidth * 0.03),
                               color: Colors.grey[200],
                             ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(screenWidth * 0.03),
+                              borderRadius:
+                                  BorderRadius.circular(screenWidth * 0.03),
                               child: Image.asset(
                                 asset,
                                 fit: BoxFit.contain,
                                 width: double.infinity,
-                                errorBuilder: (context, error, stackTrace) => Container(
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
                                   color: Colors.grey[100],
-                                  child: const Center(child: Icon(Icons.broken_image, size: 40)),
+                                  child: const Center(
+                                      child:
+                                          Icon(Icons.broken_image, size: 40)),
                                 ),
                               ),
                             ),
@@ -730,11 +785,10 @@ class ProjectDetailsSheet extends StatelessWidget {
                         child: Icon(Icons.image_not_supported, size: 40),
                       ),
                     ),
-
                   SizedBox(height: screenHeight * 0.02),
-
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
                     child: Text(
                       project.getDetails(l10n),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -742,23 +796,26 @@ class ProjectDetailsSheet extends StatelessWidget {
                           ),
                     ),
                   ),
-
                   SizedBox(height: screenHeight * 0.025),
-
                   if (project.link.isNotEmpty)
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
                       child: ElevatedButton.icon(
                         onPressed: () async {
                           final uri = Uri.parse(project.link);
                           try {
                             if (await canLaunchUrl(uri)) {
-                              await launchUrl(uri, mode: LaunchMode.externalApplication);
+                              await launchUrl(uri,
+                                  mode: LaunchMode.externalApplication);
                             } else {
-                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Cannot open link')));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                      content: Text('Cannot open link')));
                             }
                           } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Error: $e')));
                           }
                         },
                         icon: const Icon(Icons.open_in_new),
@@ -769,12 +826,12 @@ class ProjectDetailsSheet extends StatelessWidget {
                             vertical: screenHeight * 0.018,
                           ),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(screenWidth * 0.025),
+                            borderRadius:
+                                BorderRadius.circular(screenWidth * 0.025),
                           ),
                         ),
                       ),
                     ),
-
                   SizedBox(height: screenHeight * 0.03),
                 ],
               ),
