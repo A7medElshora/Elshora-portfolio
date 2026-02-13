@@ -13,12 +13,25 @@ import 'sections/projects_section.dart';
 import 'sections/contact_section.dart';
 import 'sections/footer_section.dart';
 
+import 'injector.dart' as di;
+import 'features/portfolio/presentation/cubit/portfolio_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await di.init();
   final prefs = await SharedPreferences.getInstance();
   final isDarkMode = prefs.getBool('isDarkMode') ?? false;
   final locale = prefs.getString('locale') ?? 'en';
-  runApp(MyApp(initialDarkMode: isDarkMode, initialLocale: locale));
+
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => di.sl<PortfolioCubit>()..getAllData()),
+      ],
+      child: MyApp(initialDarkMode: isDarkMode, initialLocale: locale),
+    ),
+  );
 }
 
 class MyApp extends StatefulWidget {

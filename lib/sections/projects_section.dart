@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animate_on_scroll.dart';
 import '../widgets/section_title.dart';
 import '../widgets/gradient_button.dart';
 import '../l10n/app_localizations.dart';
-import '../my_projects.dart';
+import '../features/portfolio/presentation/cubit/portfolio_cubit.dart';
+import '../features/portfolio/presentation/cubit/portfolio_state.dart';
+import '../features/portfolio/data/models/portfolio_models.dart';
 
 class ProjectsSection extends StatefulWidget {
   const ProjectsSection({super.key});
@@ -18,9 +22,13 @@ class ProjectsSection extends StatefulWidget {
 class _ProjectsSectionState extends State<ProjectsSection> {
   String _activeFilter = 'All';
 
-  List<Project> get _filteredProjects {
-    if (_activeFilter == 'Published') return publishedProjects;
-    if (_activeFilter == 'Development') return devProjects;
+  List<ProjectModel> _getFilteredProjects(List<ProjectModel> projects) {
+    if (_activeFilter == 'Published') {
+      return projects.where((p) => p.published == true).toList();
+    }
+    if (_activeFilter == 'Development') {
+      return projects.where((p) => p.published == false).toList();
+    }
     return projects;
   }
 
@@ -66,46 +74,86 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 child: _buildFilterChips(isDark, isArabic),
               ),
               const SizedBox(height: 32),
-              // Project grid
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 400),
-                child: GridView.builder(
-                  key: ValueKey(_activeFilter),
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: crossAxisCount,
-                    crossAxisSpacing: 20,
-                    mainAxisSpacing: 20,
-                    childAspectRatio: isMobile ? 0.78 : 0.9,
-                  ),
-                  itemCount: _filteredProjects.length > 6
-                      ? 6
-                      : _filteredProjects.length,
-                  itemBuilder: (context, index) {
-                    return AnimateOnScroll(
-                      delay: Duration(milliseconds: index * 80),
-                      child: _ProjectCard(
-                        project: _filteredProjects[index],
-                        isDark: isDark,
+              // Project grid with BlocBuilder
+              BlocBuilder<PortfolioCubit, PortfolioState>(
+                builder: (context, state) {
+                  if (state is PortfolioLoading) {
+                    return Skeletonizer(
+                      enabled: true,
+                      child: _buildGrid(
+                        List.generate(6, (index) => ProjectModel(name: 'Loading Project...')),
+                        crossAxisCount, 
+                        isMobile, 
+                        isDark, 
+                        isArabic
                       ),
                     );
-                  },
-                ),
+                  } else if (state is PortfolioError) {
+                     return Center(child: Text('Error: ${state.message}'));
+                  } else if (state is PortfolioLoaded) {
+                    final projects = state.projects ?? [];
+                    final filtered = _getFilteredProjects(projects);
+                    
+                    if (filtered.isEmpty) {
+                         return Center(
+                             child: Text(
+                                 isArabic ? 'لا توجد مشاريع' : 'No projects found',
+                                 style: TextStyle(color: isDark ? Colors.white : Colors.black),
+                             ),
+                         );
+                    }
+
+                    return Column(
+                      children: [
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 400),
+                          child: _buildGrid(filtered, crossAxisCount, isMobile, isDark, isArabic),
+                        ),
+                         if (filtered.length > 6) ...[
+                            const SizedBox(height: 40),
+                            GradientButton(
+                              text: isArabic ? 'عرض كل المشاريع' : 'View All Projects',
+                              icon: Icons.grid_view_rounded,
+                              onPressed: () => _showAllProjects(context, filtered),
+                            ),
+                          ],
+                      ],
+                    );
+                  }
+                  return const SizedBox();
+                },
               ),
-              if (_filteredProjects.length > 6) ...[
-                const SizedBox(height: 40),
-                GradientButton(
-                  text: isArabic ? 'عرض كل المشاريع' : 'View All Projects',
-                  icon: Icons.grid_view_rounded,
-                  onPressed: () => _showAllProjects(context),
-                ),
-              ],
             ],
           ),
         ),
       ),
     );
+  }
+
+  Widget _buildGrid(List<ProjectModel> projects, int crossAxisCount, bool isMobile, bool isDark, bool isArabic) {
+      final displayProjects = projects.length > 6 ? projects.sublist(0, 6) : projects;
+      return GridView.builder(
+        key: ValueKey(_activeFilter),
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: crossAxisCount,
+          crossAxisSpacing: 20,
+          mainAxisSpacing: 20,
+          childAspectRatio: isMobile ? 0.78 : 0.9,
+        ),
+        itemCount: displayProjects.length,
+        itemBuilder: (context, index) {
+          return AnimateOnScroll(
+            delay: Duration(milliseconds: index * 80),
+            child: _ProjectCard(
+              project: displayProjects[index],
+              isDark: isDark,
+              isArabic: isArabic,
+            ),
+          );
+        },
+      );
   }
 
   Widget _buildFilterChips(bool isDark, bool isArabic) {
@@ -158,7 +206,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     );
   }
 
-  void _showAllProjects(BuildContext context) {
+  void _showAllProjects(BuildContext context, List<ProjectModel> projects) {
     final screenWidth = MediaQuery.of(context).size.width;
     if (screenWidth > 900) {
       showDialog(
@@ -172,7 +220,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
               maxWidth: 1200,
               maxHeight: MediaQuery.of(context).size.height * 0.9,
             ),
-            child: _AllProjectsContent(projects: _filteredProjects),
+            child: _AllProjectsContent(projects: projects),
           ),
         ),
       );
@@ -188,7 +236,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
           maxChildSize: 0.95,
           builder: (context, scrollController) {
             return _AllProjectsContent(
-              projects: _filteredProjects,
+              projects: projects,
               scrollController: scrollController,
             );
           },
@@ -205,10 +253,11 @@ class _FilterItem {
 }
 
 class _ProjectCard extends StatefulWidget {
-  final Project project;
+  final ProjectModel project;
   final bool isDark;
+  final bool isArabic;
 
-  const _ProjectCard({required this.project, required this.isDark});
+  const _ProjectCard({required this.project, required this.isDark, required this.isArabic});
 
   @override
   State<_ProjectCard> createState() => _ProjectCardState();
@@ -220,6 +269,9 @@ class _ProjectCardState extends State<_ProjectCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final shortDesc = widget.isArabic 
+        ? (widget.project.shortDescriptionAr ?? '') 
+        : (widget.project.shortDescriptionEn ?? '');
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -262,9 +314,9 @@ class _ProjectCardState extends State<_ProjectCard> {
                   aspectRatio: 16 / 9,
                   child: Stack(
                     children: [
-                      if (widget.project.imageAssets.isNotEmpty)
-                        Image.asset(
-                          widget.project.imageAssets.first,
+                      if ((widget.project.images ?? []).isNotEmpty)
+                        Image.network(
+                          widget.project.images!.first,
                           width: double.infinity,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => _imagePlaceholder(),
@@ -296,7 +348,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                         ),
                       ),
                       // Published badge
-                      if (widget.project.published)
+                      if (widget.project.published == true)
                         Positioned(
                           top: 12,
                           right: 12,
@@ -337,7 +389,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.project.name,
+                        widget.project.name ?? '',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -351,7 +403,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                       const SizedBox(height: 6),
                       Expanded(
                         child: Text(
-                          widget.project.getShortDescription(l10n),
+                          shortDesc,
                           style: TextStyle(
                             fontSize: 13,
                             height: 1.5,
@@ -411,15 +463,19 @@ class _ProjectCardState extends State<_ProjectCard> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => _ProjectDetailsSheet(project: widget.project),
+      builder: (context) => _ProjectDetailsSheet(
+        project: widget.project,
+        isArabic: widget.isArabic,
+      ),
     );
   }
 }
 
 class _ProjectDetailsSheet extends StatelessWidget {
-  final Project project;
+  final ProjectModel project;
+  final bool isArabic;
 
-  const _ProjectDetailsSheet({required this.project});
+  const _ProjectDetailsSheet({required this.project, required this.isArabic});
 
   @override
   Widget build(BuildContext context) {
@@ -427,6 +483,9 @@ class _ProjectDetailsSheet extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
     final l10n = AppLocalizations.of(context);
+    final longDesc = isArabic 
+        ? (project.longDescriptionAr ?? '') 
+        : (project.longDescriptionEn ?? '');
 
     return DraggableScrollableSheet(
       expand: false,
@@ -463,7 +522,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              project.name,
+                              project.name ?? '',
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w800,
@@ -472,7 +531,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
                                     : const Color(0xFF1A1A2E),
                               ),
                             ),
-                            if (project.published) ...[
+                            if (project.published == true) ...[
                               const SizedBox(height: 8),
                               Container(
                                 padding: const EdgeInsets.symmetric(
@@ -514,7 +573,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
                   ),
                 ),
                 // Carousel
-                if (project.imageAssets.isNotEmpty)
+                if ((project.images ?? []).isNotEmpty)
                   CarouselSlider(
                     options: CarouselOptions(
                       height: screenHeight * 0.45,
@@ -523,7 +582,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
                       enlargeCenterPage: true,
                       viewportFraction: screenWidth > 800 ? 0.45 : 0.75,
                     ),
-                    items: project.imageAssets.map((asset) {
+                    items: project.images!.map((asset) {
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 6),
                         decoration: BoxDecoration(
@@ -538,7 +597,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: Image.asset(
+                          child: Image.network(
                             asset,
                             fit: BoxFit.contain,
                             width: double.infinity,
@@ -576,7 +635,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Text(
-                    project.getDetails(l10n),
+                    longDesc,
                     style: TextStyle(
                       fontSize: 15,
                       height: 1.7,
@@ -586,21 +645,40 @@ class _ProjectDetailsSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 // Link button
-                if (project.link.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: GradientButton(
-                      text: l10n?.viewProject ?? 'View on Play Store',
-                      icon: Icons.open_in_new_rounded,
-                      onPressed: () async {
-                        final uri = Uri.parse(project.link);
-                        if (await canLaunchUrl(uri)) {
-                          await launchUrl(uri,
-                              mode: LaunchMode.externalApplication);
-                        }
-                      },
+                if ((project.appStoreLink ?? '').isNotEmpty || (project.playStoreLink ?? '').isNotEmpty)
+                    Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: Column(
+                            children: [
+                                if ((project.playStoreLink ?? '').isNotEmpty)
+                                    GradientButton(
+                                        text: l10n?.viewProject ?? 'View on Play Store',
+                                        icon: Icons.android,
+                                        onPressed: () async {
+                                            final uri = Uri.parse(project.playStoreLink!);
+                                            if (await canLaunchUrl(uri)) {
+                                                await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                            }
+                                        },
+                                    ),
+                                if ((project.appStoreLink ?? '').isNotEmpty)
+                                    ...[
+                                        const SizedBox(height: 10),
+                                        GradientButton(
+                                            text: 'View on App Store',
+                                            icon: Icons.apple,
+                                            onPressed: () async {
+                                                final uri = Uri.parse(project.appStoreLink!);
+                                                if (await canLaunchUrl(uri)) {
+                                                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                                }
+                                            },
+                                        ),
+                                    ]
+                            ],
+                        ),
                     ),
-                  ),
+                
                 const SizedBox(height: 40),
               ],
             ),
@@ -612,7 +690,7 @@ class _ProjectDetailsSheet extends StatelessWidget {
 }
 
 class _AllProjectsContent extends StatelessWidget {
-  final List<Project> projects;
+  final List<ProjectModel> projects;
   final ScrollController? scrollController;
 
   const _AllProjectsContent({
@@ -694,6 +772,7 @@ class _AllProjectsContent extends StatelessWidget {
                 return _ProjectCard(
                   project: projects[index],
                   isDark: isDark,
+                  isArabic: isArabic,
                 );
               },
             ),

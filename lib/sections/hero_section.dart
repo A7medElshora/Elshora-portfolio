@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../theme/app_theme.dart';
 import '../widgets/particle_background.dart';
 import '../widgets/gradient_button.dart';
 import '../l10n/app_localizations.dart';
+import '../features/portfolio/presentation/cubit/portfolio_cubit.dart';
+import '../features/portfolio/presentation/cubit/portfolio_state.dart';
 
 class HeroSection extends StatefulWidget {
   const HeroSection({super.key});
@@ -262,120 +266,138 @@ class _HeroSectionState extends State<HeroSection>
         ? TextAlign.center
         : (isArabic ? TextAlign.right : TextAlign.left);
 
-    return Column(
-      crossAxisAlignment: align,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Greeting
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: AppColors.primaryLight.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(30),
-            border: Border.all(
-              color: AppColors.primaryLight.withOpacity(0.2),
+    return BlocBuilder<PortfolioCubit, PortfolioState>(
+      builder: (context, state) {
+        String bio = l10n.aboutMeContent;
+        bool isLoading = true;
+
+        if (state is PortfolioLoaded) {
+          final info = state.personalInfo;
+          if (info != null) {
+            bio = isArabic ? (info.bioAr ?? bio) : (info.bioEn ?? bio);
+            isLoading = false;
+          }
+        } else if (state is PortfolioError) {
+          isLoading = false;
+        }
+
+        return Column(
+          crossAxisAlignment: align,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Greeting
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(30),
+                border: Border.all(
+                  color: AppColors.primaryLight.withOpacity(0.2),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('👋', style: TextStyle(fontSize: isMobile ? 18 : 22)),
+                  const SizedBox(width: 8),
+                  Text(
+                    isArabic ? 'مرحباً، أنا' : "Hello, I'm",
+                    style: TextStyle(
+                      color: AppColors.primaryLight,
+                      fontSize: isMobile ? 14 : 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('👋', style: TextStyle(fontSize: isMobile ? 18 : 22)),
-              const SizedBox(width: 8),
-              Text(
-                isArabic ? 'مرحباً، أنا' : "Hello, I'm",
+            const SizedBox(height: 20),
+            // Name
+            Text(
+              'Ahmed ElSHORA',
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                    fontSize: isMobile ? 36 : 52,
+                    height: 1.1,
+                  ),
+              textAlign: textAlign,
+            ),
+            const SizedBox(height: 16),
+            // Animated role text
+            SizedBox(
+              height: isMobile ? 32 : 40,
+              child: DefaultTextStyle(
                 style: TextStyle(
-                  color: AppColors.primaryLight,
-                  fontSize: isMobile ? 14 : 16,
+                  fontSize: isMobile ? 20 : 28,
                   fontWeight: FontWeight.w600,
+                  color: AppColors.accent,
+                ),
+                textAlign: textAlign,
+                child: AnimatedTextKit(
+                  repeatForever: true,
+                  pause: const Duration(milliseconds: 1500),
+                  animatedTexts: [
+                    TypewriterAnimatedText(
+                      isArabic ? 'مطور Flutter' : 'Flutter Developer',
+                      speed: const Duration(milliseconds: 80),
+                    ),
+                    TypewriterAnimatedText(
+                      isArabic ? 'مطور تطبيقات موبايل' : 'Mobile App Developer',
+                      speed: const Duration(milliseconds: 80),
+                    ),
+                    TypewriterAnimatedText(
+                      isArabic ? 'مطور Full-Stack' : 'Full-Stack Developer',
+                      speed: const Duration(milliseconds: 80),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        // Name
-        Text(
-          'Ahmed ElSHORA',
-          style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                fontSize: isMobile ? 36 : 52,
-                height: 1.1,
-              ),
-          textAlign: textAlign,
-        ),
-        const SizedBox(height: 16),
-        // Animated role text
-        SizedBox(
-          height: isMobile ? 32 : 40,
-          child: DefaultTextStyle(
-            style: TextStyle(
-              fontSize: isMobile ? 20 : 28,
-              fontWeight: FontWeight.w600,
-              color: AppColors.accent,
             ),
-            textAlign: textAlign,
-            child: AnimatedTextKit(
-              repeatForever: true,
-              pause: const Duration(milliseconds: 1500),
-              animatedTexts: [
-                TypewriterAnimatedText(
-                  isArabic ? 'مطور Flutter' : 'Flutter Developer',
-                  speed: const Duration(milliseconds: 80),
+            const SizedBox(height: 24),
+            // Brief description
+            Skeletonizer(
+              enabled: isLoading && state is PortfolioLoading,
+              child: Text(
+                bio.length > 200 ? '${bio.substring(0, 200)}...' : bio,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: isMobile ? 14 : 16,
+                      height: 1.7,
+                      color: isDark ? Colors.white60 : Colors.grey.shade600,
+                    ),
+                textAlign: textAlign,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(height: 32),
+            // CTA Buttons
+            Wrap(
+              alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
+              spacing: 16,
+              runSpacing: 12,
+              children: [
+                GradientButton(
+                  text: l10n.downloadCV,
+                  icon: Icons.download_rounded,
+                  onPressed: () => _launchUrl(
+                    'https://drive.google.com/file/d/18Mm_509fDsNvbPDBDAaQUmJWWwtYOS5K/view?usp=drive_link',
+                  ),
                 ),
-                TypewriterAnimatedText(
-                  isArabic ? 'مطور تطبيقات موبايل' : 'Mobile App Developer',
-                  speed: const Duration(milliseconds: 80),
-                ),
-                TypewriterAnimatedText(
-                  isArabic ? 'مطور Full-Stack' : 'Full-Stack Developer',
-                  speed: const Duration(milliseconds: 80),
+                _OutlinedButton(
+                  text: l10n.contactTitle,
+                  icon: Icons.mail_outline_rounded,
+                  onPressed: () {
+                    // Scroll to contact will be handled by parent
+                  },
+                  isDark: isDark,
                 ),
               ],
             ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        // Brief description
-        Text(
-          l10n.aboutMeContent.length > 200
-              ? '${l10n.aboutMeContent.substring(0, 200)}...'
-              : l10n.aboutMeContent,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: isMobile ? 14 : 16,
-                height: 1.7,
-                color: isDark ? Colors.white60 : Colors.grey.shade600,
-              ),
-          textAlign: textAlign,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-        ),
-        const SizedBox(height: 32),
-        // CTA Buttons
-        Wrap(
-          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
-          spacing: 16,
-          runSpacing: 12,
-          children: [
-            GradientButton(
-              text: l10n.downloadCV,
-              icon: Icons.download_rounded,
-              onPressed: () => _launchUrl(
-                'https://drive.google.com/file/d/18Mm_509fDsNvbPDBDAaQUmJWWwtYOS5K/view?usp=drive_link',
-              ),
-            ),
-            _OutlinedButton(
-              text: l10n.contactTitle,
-              icon: Icons.mail_outline_rounded,
-              onPressed: () {
-                // Scroll to contact will be handled by parent
-              },
-              isDark: isDark,
-            ),
+            const SizedBox(height: 36),
+            // Social icons
+            _buildSocialIcons(isDark),
           ],
-        ),
-        const SizedBox(height: 36),
-        // Social icons
-        _buildSocialIcons(isDark),
-      ],
+        );
+      },
     );
   }
 
@@ -383,16 +405,19 @@ class _HeroSectionState extends State<HeroSection>
     final socials = [
       _SocialItem(FontAwesomeIcons.github, 'https://github.com/A7medElshora/',
           'GitHub'),
-      _SocialItem(FontAwesomeIcons.linkedin,
-          'https://www.linkedin.com/in/ahmed-elshora-a445aa20b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app', 'LinkedIn'),
+      _SocialItem(
+          FontAwesomeIcons.linkedin,
+          'https://www.linkedin.com/in/ahmed-elshora-a445aa20b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
+          'LinkedIn'),
       _SocialItem(
           FontAwesomeIcons.whatsapp, 'https://wa.me/+201050815073', 'WhatsApp'),
       _SocialItem(FontAwesomeIcons.facebook,
           'https://www.facebook.com/share/1CGC3M71Jf/', 'Facebook'),
+      _SocialItem(FontAwesomeIcons.xTwitter, 'https://x.com/', 'Twitter'),
       _SocialItem(
-          FontAwesomeIcons.xTwitter, 'https://x.com/', 'Twitter'),
-      _SocialItem(FontAwesomeIcons.instagram,
-          'https://www.instagram.com/elshora__?igsh=Y3pqM2x3cDgwbmQy', 'Instagram'),
+          FontAwesomeIcons.instagram,
+          'https://www.instagram.com/elshora__?igsh=Y3pqM2x3cDgwbmQy',
+          'Instagram'),
     ];
 
     return Wrap(

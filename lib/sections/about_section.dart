@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animate_on_scroll.dart';
 import '../widgets/section_title.dart';
 import '../l10n/app_localizations.dart';
+import '../features/portfolio/presentation/cubit/portfolio_cubit.dart';
+import '../features/portfolio/presentation/cubit/portfolio_state.dart';
+import '../features/portfolio/data/models/portfolio_models.dart';
 
 class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
@@ -15,20 +20,6 @@ class AboutSection extends StatelessWidget {
     final isMobile = screenWidth < 768;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final l10n = AppLocalizations.of(context)!;
-
-    final infoItems = [
-      _InfoItem(FontAwesomeIcons.locationDot,
-          isArabic ? 'القاهرة، مصر' : 'Cairo, Egypt'),
-      const _InfoItem(FontAwesomeIcons.envelope, 'elshoraa14@gmail.com'),
-      const _InfoItem(FontAwesomeIcons.phone, '+201050815073'),
-      _InfoItem(
-          FontAwesomeIcons.graduationCap,
-          isArabic
-              ? 'بكالوريوس تكنولوجيا المعلومات'
-              : 'B.S. Information Technology'),
-      _InfoItem(FontAwesomeIcons.building,
-          isArabic ? 'Tabibsoft Inc.' : 'Tabibsoft Inc.'),
-    ];
 
     return Container(
       width: double.infinity,
@@ -53,11 +44,90 @@ class AboutSection extends StatelessWidget {
               ),
               AnimateOnScroll(
                 delay: const Duration(milliseconds: 200),
-                child: isMobile
-                    ? _buildMobileLayout(
-                        context, isDark, l10n, infoItems, isArabic)
-                    : _buildDesktopLayout(
-                        context, isDark, l10n, infoItems, isArabic),
+                child: BlocBuilder<PortfolioCubit, PortfolioState>(
+                  builder: (context, state) {
+                    List<_InfoItem> infoItems = [];
+                    List<ExperienceModel> experiences = [];
+                    String bio = l10n.aboutMeContent;
+                    bool isLoading = true;
+
+                    if (state is PortfolioLoaded) {
+                      final info = state.personalInfo;
+                      if (info != null) {
+                        bio = isArabic
+                            ? (info.bioAr ?? bio)
+                            : (info.bioEn ?? bio);
+                        infoItems = [
+                          if (info.location != null)
+                            _InfoItem(
+                                FontAwesomeIcons.locationDot, info.location!),
+                          if (info.email != null)
+                            _InfoItem(FontAwesomeIcons.envelope, info.email!),
+                          if (info.phone != null)
+                            _InfoItem(FontAwesomeIcons.phone, info.phone!),
+                          if (info.education != null)
+                            _InfoItem(FontAwesomeIcons.graduationCap,
+                                info.education!),
+                        ];
+                      } else {
+                        // Fallback defaults if null
+                        infoItems = [
+                          _InfoItem(FontAwesomeIcons.locationDot,
+                              isArabic ? 'القاهرة، مصر' : 'Cairo, Egypt'),
+                          const _InfoItem(FontAwesomeIcons.envelope,
+                              'elshoraa14@gmail.com'),
+                          const _InfoItem(
+                              FontAwesomeIcons.phone, '+201050815073'),
+                          _InfoItem(
+                              FontAwesomeIcons.graduationCap,
+                              isArabic
+                                  ? 'بكالوريوس تكنولوجيا المعلومات'
+                                  : 'B.S. Information Technology'),
+                        ];
+                      }
+
+                      experiences = state.experience ?? [];
+                      // Sort by start date descending if needed, but API usually returns specific order.
+                      // Let's assume API order or sort locally if we had dates.
+                      // ExperienceModel has duration, company, position.
+
+                      isLoading = false;
+                    } else if (state is PortfolioError) {
+                      isLoading = false;
+                      // use defaults
+                      infoItems = [
+                        _InfoItem(FontAwesomeIcons.locationDot,
+                            isArabic ? 'القاهرة، مصر' : 'Cairo, Egypt'),
+                        const _InfoItem(
+                            FontAwesomeIcons.envelope, 'elshoraa14@gmail.com'),
+                        const _InfoItem(
+                            FontAwesomeIcons.phone, '+201050815073'),
+                        _InfoItem(
+                            FontAwesomeIcons.graduationCap,
+                            isArabic
+                                ? 'بكالوريوس تكنولوجيا المعلومات'
+                                : 'B.S. Information Technology'),
+                      ];
+                    } else {
+                      // Loading defaults
+                      infoItems = [
+                        _InfoItem(FontAwesomeIcons.locationDot, 'Loading...'),
+                        const _InfoItem(
+                            FontAwesomeIcons.envelope, 'Loading...'),
+                        const _InfoItem(FontAwesomeIcons.phone, 'Loading...'),
+                      ];
+                    }
+
+                    return Skeletonizer(
+                      enabled: isLoading && state is PortfolioLoading,
+                      child: isMobile
+                          ? _buildMobileLayout(context, isDark, l10n, infoItems,
+                              isArabic, bio, experiences)
+                          : _buildDesktopLayout(context, isDark, l10n,
+                              infoItems, isArabic, bio, experiences),
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -66,8 +136,14 @@ class AboutSection extends StatelessWidget {
     );
   }
 
-  Widget _buildDesktopLayout(BuildContext context, bool isDark,
-      AppLocalizations l10n, List<_InfoItem> infoItems, bool isArabic) {
+  Widget _buildDesktopLayout(
+      BuildContext context,
+      bool isDark,
+      AppLocalizations l10n,
+      List<_InfoItem> infoItems,
+      bool isArabic,
+      String bio,
+      List<ExperienceModel> experiences) {
     return Row(
       textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +156,7 @@ class AboutSection extends StatelessWidget {
                 isArabic ? CrossAxisAlignment.end : CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.aboutMeContent,
+                bio,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       height: 1.8,
                       fontSize: 16,
@@ -102,19 +178,25 @@ class AboutSection extends StatelessWidget {
         // Right side - experience highlights
         Expanded(
           flex: 4,
-          child: _buildExperienceCards(context, isDark, isArabic),
+          child: _buildExperienceCards(context, isDark, isArabic, experiences),
         ),
       ],
     );
   }
 
-  Widget _buildMobileLayout(BuildContext context, bool isDark,
-      AppLocalizations l10n, List<_InfoItem> infoItems, bool isArabic) {
+  Widget _buildMobileLayout(
+      BuildContext context,
+      bool isDark,
+      AppLocalizations l10n,
+      List<_InfoItem> infoItems,
+      bool isArabic,
+      String bio,
+      List<ExperienceModel> experiences) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.aboutMeContent,
+          bio,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 height: 1.8,
                 fontSize: 15,
@@ -130,41 +212,40 @@ class AboutSection extends StatelessWidget {
               .toList(),
         ),
         const SizedBox(height: 32),
-        _buildExperienceCards(context, isDark, isArabic),
+        _buildExperienceCards(context, isDark, isArabic, experiences),
       ],
     );
   }
 
-  Widget _buildExperienceCards(
-      BuildContext context, bool isDark, bool isArabic) {
-    final experiences = [
-      _ExpItem(
-        title: isArabic ? 'مطور Flutter' : 'Flutter Developer',
-        company: 'Tabibsoft Inc.',
-        period: isArabic ? 'ديسمبر 2024 - الحالي' : 'Dec 2024 - Present',
-        icon: FontAwesomeIcons.mobile,
-      ),
-      _ExpItem(
-        title: isArabic ? 'مطور تطبيقات' : 'Mobile App Developer',
-        company: isArabic ? 'مستقل' : 'Freelance',
-        period: isArabic ? '2022 - 2024' : '2022 - 2024',
-        icon: FontAwesomeIcons.laptop,
-      ),
-      _ExpItem(
-        title: isArabic ? 'مشروع التخرج' : 'Graduation Project',
-        company: isArabic ? 'جامعة التعلم الإلكتروني المصرية' : 'EELU',
-        period: '2022',
-        icon: FontAwesomeIcons.graduationCap,
-      ),
-    ];
+  Widget _buildExperienceCards(BuildContext context, bool isDark, bool isArabic,
+      List<ExperienceModel> experiences) {
+    if (experiences.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
     return Column(
       children: experiences.asMap().entries.map((entry) {
+        final exp = entry.value;
+        // The API model for Experience does not strictly show localized fields in the example, 
+        // unlike Projects/Stats/BIO. We will use the available fields.
+        // If the API supports localization for these, the model needs to be updated.
+        // For now, we use what we have in the model.
+        final title = exp.jobTitle ?? ''; 
+        final company = exp.company ?? '';
+        final start = exp.periodStart ?? '';
+        final end = exp.periodEnd ?? 'Present';
+        final period = '$start - $end';
+        
         return AnimateOnScroll(
           delay: Duration(milliseconds: entry.key * 150),
           slideOffset: const Offset(40, 0),
           child: _ExperienceCard(
-            item: entry.value,
+            item: _ExpItem(
+                title: title,
+                company: company,
+                period: period,
+                icon: FontAwesomeIcons.briefcase, // Default icon
+            ),
             isDark: isDark,
             isLast: entry.key == experiences.length - 1,
           ),

@@ -1,13 +1,18 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http;
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animate_on_scroll.dart';
 import '../widgets/section_title.dart';
 import '../widgets/gradient_button.dart';
 import '../l10n/app_localizations.dart';
+import '../features/portfolio/presentation/cubit/portfolio_cubit.dart';
+import '../features/portfolio/presentation/cubit/portfolio_state.dart';
+import '../features/portfolio/data/models/portfolio_models.dart';
 
 class ContactSection extends StatefulWidget {
   const ContactSection({super.key});
@@ -166,55 +171,82 @@ class _ContactSectionState extends State<ContactSection> {
   }
 
   Widget _buildContactInfo(bool isDark, bool isArabic) {
-    final contacts = [
-      _ContactItem(
-        FontAwesomeIcons.envelope,
-        isArabic ? 'البريد الإلكتروني' : 'Email',
-        'elshoraa14@gmail.com',
-        'mailto:elshoraa14@gmail.com',
-      ),
-      _ContactItem(
-        FontAwesomeIcons.phone,
-        isArabic ? 'الهاتف' : 'Phone',
-        '+201050815073',
-        'tel:+201050815073',
-      ),
-      const _ContactItem(
-        FontAwesomeIcons.whatsapp,
-        'WhatsApp',
-        '+201050815073',
-        'https://wa.me/+201050815073',
-      ),
-      _ContactItem(
-        FontAwesomeIcons.locationDot,
-        isArabic ? 'العنوان' : 'Location',
-        isArabic ? 'القاهرة، مصر' : 'Cairo, Egypt',
-        '',
-      ),
-    ];
+    return BlocBuilder<PortfolioCubit, PortfolioState>(
+      builder: (context, state) {
+        String email = 'elshoraa14@gmail.com';
+        String phone = '+201050815073';
+        String location = isArabic ? 'القاهرة، مصر' : 'Cairo, Egypt';
+        bool isLoading = true;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          isArabic ? 'معلومات التواصل' : 'Get in Touch',
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: isDark ? Colors.white : const Color(0xFF1A1A2E),
+        if (state is PortfolioLoaded) {
+          final info = state.personalInfo;
+          if (info != null) {
+            email = info.email ?? email;
+            phone = info.phone ?? phone;
+            location = info.location ?? location;
+            isLoading = false;
+          }
+        } else if (state is PortfolioError) {
+          isLoading = false;
+        }
+
+        final contacts = [
+          _ContactItem(
+            FontAwesomeIcons.envelope,
+            isArabic ? 'البريد الإلكتروني' : 'Email',
+            email,
+            'mailto:$email',
           ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          isArabic ? 'لا تتردد في التواصل معي' : "Don't hesitate to reach out!",
-          style: TextStyle(
-            fontSize: 15,
-            color: isDark ? Colors.white54 : Colors.grey.shade600,
+          _ContactItem(
+            FontAwesomeIcons.phone,
+            isArabic ? 'الهاتف' : 'Phone',
+            phone,
+            'tel:$phone',
           ),
-        ),
-        const SizedBox(height: 28),
-        ...contacts.map((c) => _ContactInfoTile(contact: c, isDark: isDark)),
-      ],
+          _ContactItem(
+            FontAwesomeIcons.whatsapp,
+            'WhatsApp',
+            phone,
+            'https://wa.me/${phone.replaceAll('+', '')}',
+          ),
+          _ContactItem(
+            FontAwesomeIcons.locationDot,
+            isArabic ? 'العنوان' : 'Location',
+            location,
+            '',
+          ),
+        ];
+
+        return Skeletonizer(
+          enabled: isLoading && state is PortfolioLoading,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isArabic ? 'معلومات التواصل' : 'Get in Touch',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white : const Color(0xFF1A1A2E),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                isArabic
+                    ? 'لا تتردد في التواصل معي'
+                    : "Don't hesitate to reach out!",
+                style: TextStyle(
+                  fontSize: 15,
+                  color: isDark ? Colors.white54 : Colors.grey.shade600,
+                ),
+              ),
+              const SizedBox(height: 28),
+              ...contacts
+                  .map((c) => _ContactInfoTile(contact: c, isDark: isDark)),
+            ],
+          ),
+        );
+      },
     );
   }
 
