@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:visibility_detector/visibility_detector.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:visibility_detector/visibility_detector.dart'; // Added missing import
 import '../theme/app_theme.dart';
+import '../features/portfolio/presentation/cubit/portfolio_cubit.dart';
+import '../features/portfolio/presentation/cubit/portfolio_state.dart';
+import '../features/portfolio/data/models/portfolio_models.dart';
 
 class StatsSection extends StatelessWidget {
   const StatsSection({super.key});
@@ -12,47 +18,10 @@ class StatsSection extends StatelessWidget {
     final isMobile = screenWidth < 600;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
-    final stats = [
-      _StatItem(
-        icon: Icons.apps_rounded,
-        value: 13,
-        suffix: '+',
-        label: isArabic ? 'مشروع مكتمل' : 'Projects Completed',
-      ),
-      _StatItem(
-        icon: Icons.star_rounded,
-        value: 3,
-        suffix: '+',
-        label: isArabic ? 'سنوات خبرة' : 'Years Experience',
-      ),
-      _StatItem(
-        icon: Icons.download_rounded,
-        value: 500,
-        suffix: '+',
-        label: isArabic ? 'تحميل من المتجر' : 'Play Store Downloads',
-      ),
-      _StatItem(
-        icon: Icons.groups_rounded,
-        value: 10,
-        suffix: '+',
-        label: isArabic ? 'عملاء سعداء' : 'Happy Clients',
-      ),
-    ];
-
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: isDark
-            ? const LinearGradient(
-                colors: [Color(0xFF1A1A3E), Color(0xFF0D0D1A)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              )
-            : const LinearGradient(
-                colors: [Color(0xFFE8EAFF), Color(0xFFF0F2FF)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
+        color: isDark ? const Color(0xFF0D0D1A) : const Color(0xFFF4F6FF),
       ),
       child: Center(
         child: ConstrainedBox(
@@ -62,54 +31,73 @@ class StatsSection extends StatelessWidget {
               horizontal: isMobile ? 20 : 48,
               vertical: 60,
             ),
-            child: isMobile
-                ? GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.85,
-                    children: stats
-                        .map((s) => _StatCard(stat: s, isDark: isDark))
-                        .toList(),
-                  )
-                : Row(
-                    children: stats
-                        .map((s) => Expanded(
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 8),
-                                child: _StatCard(stat: s, isDark: isDark),
-                              ),
-                            ))
-                        .toList(),
-                  ),
+            child: BlocBuilder<PortfolioCubit, PortfolioState>(
+              builder: (context, state) {
+                if (state is PortfolioLoading) {
+                  return Skeletonizer(
+                    enabled: true,
+                    child: _buildStatsGrid(
+                        List.generate(
+                            4,
+                            (index) =>
+                                StatModel(labelEn: 'Loading...', value: 100)),
+                        isMobile,
+                        isDark,
+                        isArabic),
+                  );
+                } else if (state is PortfolioLoaded) {
+                  final stats = state.stats ?? [];
+                  if (stats.isEmpty) return const SizedBox.shrink();
+                  return _buildStatsGrid(stats, isMobile, isDark, isArabic);
+                } else if (state is PortfolioError) {
+                  return Center(child: Text('Error: ${state.message}'));
+                }
+                return const SizedBox.shrink();
+              },
+            ),
           ),
         ),
       ),
     );
   }
-}
 
-class _StatItem {
-  final IconData icon;
-  final int value;
-  final String suffix;
-  final String label;
-  const _StatItem({
-    required this.icon,
-    required this.value,
-    required this.suffix,
-    required this.label,
-  });
+  Widget _buildStatsGrid(
+      List<StatModel> stats, bool isMobile, bool isDark, bool isArabic) {
+    if (isMobile) {
+      return GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+        childAspectRatio: 0.85,
+        children: stats
+            .map((s) => _StatCard(stat: s, isDark: isDark, isArabic: isArabic))
+            .toList(),
+      );
+    } else {
+      return Row(
+        children: stats
+            .map((s) => Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child:
+                        _StatCard(stat: s, isDark: isDark, isArabic: isArabic),
+                  ),
+                ))
+            .toList(),
+      );
+    }
+  }
 }
 
 class _StatCard extends StatefulWidget {
-  final _StatItem stat;
+  final StatModel stat;
   final bool isDark;
+  final bool isArabic;
 
-  const _StatCard({required this.stat, required this.isDark});
+  const _StatCard(
+      {required this.stat, required this.isDark, required this.isArabic});
 
   @override
   State<_StatCard> createState() => _StatCardState();
@@ -128,9 +116,20 @@ class _StatCardState extends State<_StatCard>
       duration: const Duration(milliseconds: 1800),
       vsync: this,
     );
+
+    // Parse value, handle if it's string or int
+    double endValue = 0.0;
+    if (widget.stat.value is int) {
+      endValue = (widget.stat.value as int).toDouble();
+    } else if (widget.stat.value is double) {
+      endValue = widget.stat.value as double;
+    } else if (widget.stat.value is String) {
+      endValue = double.tryParse(widget.stat.value) ?? 0.0;
+    }
+
     _countAnim = Tween<double>(
       begin: 0.0,
-      end: widget.stat.value.toDouble(),
+      end: endValue,
     ).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
     );
@@ -142,36 +141,52 @@ class _StatCardState extends State<_StatCard>
     super.dispose();
   }
 
+  IconData _getIcon(String? iconName) {
+    switch (iconName?.toLowerCase()) {
+      case 'briefcase':
+        return FontAwesomeIcons.briefcase;
+      case 'star':
+        return Icons.star_rounded;
+      case 'download':
+        return Icons.download_rounded;
+      case 'groups':
+        return Icons.groups_rounded;
+      case 'project':
+        return Icons.apps_rounded;
+      case 'experience':
+        return Icons.timeline_rounded;
+      case 'clients':
+        return Icons.people_rounded;
+      default:
+        return Icons.star_rounded;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 600;
+    final icon = _getIcon(widget.stat.icon);
+    final label = widget.isArabic
+        ? (widget.stat.labelAr ?? '')
+        : (widget.stat.labelEn ?? '');
 
     return VisibilityDetector(
-      key: Key('stat_${widget.stat.label}'),
+      key: Key('stat_${widget.stat.id ?? label}'),
       onVisibilityChanged: (info) {
         if (info.visibleFraction > 0.3 && !_hasStarted) {
-          _hasStarted = true;
-          _controller.forward();
+          if (mounted) {
+            setState(() {
+              _hasStarted = true;
+              _controller.forward();
+            });
+          }
         }
       },
       child: Container(
         padding: EdgeInsets.all(isMobile ? 16 : 24),
         decoration: BoxDecoration(
-          gradient: widget.isDark
-              ? LinearGradient(
-                  colors: [
-                    Colors.white.withOpacity(0.04),
-                    Colors.white.withOpacity(0.02),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : const LinearGradient(
-                  colors: [Colors.white, Color(0xFFF8F9FF)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+          color: widget.isDark ? Colors.white.withOpacity(0.05) : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: widget.isDark
@@ -181,7 +196,7 @@ class _StatCardState extends State<_StatCard>
           boxShadow: [
             if (!widget.isDark)
               BoxShadow(
-                color: Colors.grey.withOpacity(0.08),
+                color: Colors.grey.withOpacity(0.05),
                 blurRadius: 20,
                 offset: const Offset(0, 4),
               ),
@@ -197,14 +212,14 @@ class _StatCardState extends State<_StatCard>
                 gradient: AppColors.primaryGradient,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Icon(widget.stat.icon, color: Colors.white, size: 24),
+              child: Icon(icon, color: Colors.white, size: 24),
             ),
             const SizedBox(height: 14),
             AnimatedBuilder(
               animation: _countAnim,
               builder: (context, _) {
                 return Text(
-                  '${_countAnim.value.toInt()}${widget.stat.suffix}',
+                  '${_countAnim.value.toInt()}${widget.stat.suffix ?? ''}',
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w800,
@@ -216,7 +231,7 @@ class _StatCardState extends State<_StatCard>
             ),
             const SizedBox(height: 6),
             Text(
-              widget.stat.label,
+              label,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
