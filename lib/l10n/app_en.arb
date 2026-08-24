@@ -52,5 +52,6 @@
   "graduationProjectDetails": "Technologies: Flutter, TensorFlow Lite\nFeatures: Image processing, AI-based diagnosis",
   "projectDetails": "Project Details",
   "lightMode": "Light Mode",
-  "darkMode": "Dark Mode"
+  "darkMode": "Dark Mode",
+  "portfolioVisits": "Portfolio visits"
 }

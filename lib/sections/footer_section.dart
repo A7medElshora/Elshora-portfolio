@@ -1,10 +1,25 @@
+import 'package:elshora_portfolio/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../core/api/goatcounter_service.dart';
 import '../theme/app_theme.dart';
 
-class FooterSection extends StatelessWidget {
+class FooterSection extends StatefulWidget {
   const FooterSection({super.key});
+
+  @override
+  State<FooterSection> createState() => _FooterSectionState();
+}
+
+class _FooterSectionState extends State<FooterSection> {
+  late final Future<String?> _countFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _countFuture = GoatCounterService().fetchPortfolioCount();
+  }
 
   Future<void> _launchUrl(String url) async {
     final uri = Uri.parse(url);
@@ -81,6 +96,8 @@ class FooterSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
+              _VisitorCount(countFuture: _countFuture, isDark: isDark),
+              const SizedBox(height: 20),
               // Copyright
               Text(
                 isArabic
@@ -117,6 +134,111 @@ class FooterSection extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _VisitorCount extends StatelessWidget {
+  final Future<String?> countFuture;
+  final bool isDark;
+
+  const _VisitorCount({required this.countFuture, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = AppLocalizations.of(context)!.portfolioVisits;
+
+    return FutureBuilder<String?>(
+      future: countFuture,
+      builder: (context, snapshot) {
+        if (snapshot.hasError ||
+            (snapshot.connectionState == ConnectionState.done &&
+                snapshot.data == null)) {
+          return Container(
+            constraints: const BoxConstraints(minWidth: 150, minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.05)
+                  : Colors.white.withValues(alpha: 0.7),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.08)
+                    : Colors.grey.shade200,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.visibility_rounded,
+                    size: 16,
+                    color: isDark ? Colors.white60 : Colors.grey.shade600),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return Container(
+          constraints: const BoxConstraints(minWidth: 150, minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          decoration: BoxDecoration(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.05)
+                : Colors.white.withValues(alpha: 0.7),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.08)
+                  : Colors.grey.shade200,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.visibility_rounded,
+                  size: 16,
+                  color: isDark ? Colors.white60 : Colors.grey.shade600),
+              const SizedBox(width: 8),
+              if (snapshot.connectionState != ConnectionState.done)
+                SizedBox(
+                  width: 34,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: isDark ? Colors.white54 : Colors.grey.shade500,
+                  ),
+                )
+              else ...[
+                Text(
+                  snapshot.data!,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : const Color(0xFF1A1A2E),
+                  ),
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isDark ? Colors.white54 : Colors.grey.shade600,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }

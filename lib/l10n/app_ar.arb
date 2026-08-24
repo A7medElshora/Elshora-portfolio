@@ -52,5 +52,6 @@
   "graduationProjectDetails": "التقنيات: Flutter، TensorFlow Lite\nالميزات: معالجة الصور، تشخيص بالذكاء الاصطناعي",
   "projectDetails": "تفاصيل المشروع",
   "lightMode": "الوضع الفاتح",
-  "darkMode": "الوضع الداكن"
+  "darkMode": "الوضع الداكن",
+  "portfolioVisits": "زيارات الموقع"
 }

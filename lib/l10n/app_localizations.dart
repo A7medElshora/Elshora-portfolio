@@ -62,7 +62,8 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,7 +84,8 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -95,170 +98,339 @@ abstract class AppLocalizations {
     Locale('en')
   ];
 
-  /// The title of the application.
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmed ElSHORA Portfolio'**
   String get appTitle;
 
-  /// The title for the 'About Me' section.
+  /// No description provided for @aboutMeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Me'**
   String get aboutMeTitle;
 
-  /// The content describing the developer in the 'About Me' section.
+  /// No description provided for @aboutMeContent.
+  ///
+  /// In en, this message translates to:
+  /// **'I am Ahmed ElSHORA, a passionate Flutter Developer based in Cairo, Egypt. Currently working at Tabibsoft Inc. since December 2024, I specialize in creating mobile and web applications using Flutter and Dart. With a B.S. in Information Technology from the Egyptian e-Learning University (2019-2023), I have developed a strong foundation in app development, including real-time chatting with WebSocket/SignalR, push notifications with Firebase (FCM), and deploying apps to the Google Play Store. My goal is to build intuitive and impactful solutions that enhance user experiences.'**
   String get aboutMeContent;
 
-  /// The title for the 'My Projects' section.
+  /// No description provided for @myProjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Projects'**
   String get myProjectsTitle;
 
-  /// The title for the 'Contact Me' section.
+  /// No description provided for @contactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact me'**
   String get contactTitle;
 
-  /// The label for the CV download button.
+  /// No description provided for @downloadCV.
+  ///
+  /// In en, this message translates to:
+  /// **'Download CV'**
   String get downloadCV;
 
-  /// The label for the name input field.
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
   String get nameLabel;
 
-  /// The label for the email input field.
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
   String get emailLabel;
 
-  /// The label for the message input field.
+  /// No description provided for @messageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
   String get messageLabel;
 
-  /// The label for the send message button.
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Message'**
   String get sendMessage;
 
-  /// The success message when a message is sent.
+  /// No description provided for @messageSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent successfully!'**
   String get messageSent;
 
-  /// The error message when a message fails to send.
+  /// No description provided for @messageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send message.'**
   String get messageFailed;
 
-  /// The label for the view project button.
+  /// No description provided for @viewProject.
+  ///
+  /// In en, this message translates to:
+  /// **'View Project'**
   String get viewProject;
 
-  /// Short description for the M3ahed.com project.
+  /// No description provided for @m3ashedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'An educational app providing accessible learning resources in Arabic.'**
   String get m3ashedDescription;
 
-  /// Short description for the El-Gahrib in Biology project.
+  /// No description provided for @elGahribDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'App for biology education with videos, documents, and chat features.'**
   String get elGahribDescription;
 
-  /// Short description for the CRM project.
-  String get crmDescription;
-
-  /// Short description for the Egy Health Trip project.
-  String get egyHealthDescription;
-
-  /// Short description for the Bio_Mahmoud_Eid project.
+  /// No description provided for @bioMahmoudDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical tourism application with locations, bookings, and specialties.'**
   String get bioMahmoudDescription;
 
-  /// Short description for the Doctory Clinic project.
+  /// No description provided for @crmDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal app for TabibSoft to manage tasks and operations.'**
+  String get crmDescription;
+
+  /// No description provided for @egyHealthDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A medical tourism app enhancing healthcare accessibility.'**
+  String get egyHealthDescription;
+
+  /// No description provided for @doctoryClinicDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom app for clinics and hospitals (e.g., Dr. Uhud Abdel Azim – Pediatrics).'**
   String get doctoryClinicDescription;
 
-  /// Short description for the Baby Hub project.
+  /// No description provided for @babyHubDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Newborn awareness app with chat, notifications, and social login.'**
   String get babyHubDescription;
 
-  /// Short description for the El Najar project.
+  /// No description provided for @elNajarDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'App for Bin Al-Najjar sales reps with PDF printing, cabinet management, and more.'**
   String get elNajarDescription;
 
-  /// Short description for the Spectra project.
+  /// No description provided for @spectraDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'App for Dr. Ehab Al-Imam Hospital with integrated chat and notifications.'**
   String get spectraDescription;
 
-  /// Short description for the Stranger Biology project.
+  /// No description provided for @strangerBiologyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Online education app for biology and chemistry (live video, exams, etc.).'**
   String get strangerBiologyDescription;
 
-  /// Short description for the Shifa Call project.
+  /// No description provided for @shifaCallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'For Dr. Ahmed Dabour Hospitals – supports online consultation, booking, and payments.'**
   String get shifaCallDescription;
 
-  /// Short description for the Doctors Shifa Call project.
+  /// No description provided for @doctorsShifaCallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion app for doctors to manage appointments and schedules.'**
   String get doctorsShifaCallDescription;
 
-  /// Short description for the Graduation Project (Tilapia ML).
+  /// No description provided for @graduationProjectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation Project (2022): A mobile application using Flutter and machine learning to detect and diagnose diseased tilapia fish using the phone\'s camera or previously captured images.'**
   String get graduationProjectDescription;
 
-  /// Long description for the M3ahed.com project.
+  /// No description provided for @m3ashedLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'M3ahed.com: An Educational App developed and published on Google Play (2019-2023).\nThis program provides accessible learning resources, covering diverse subjects to support users’ educational needs. Its Arabic content aims to make quality education more available to Arabic-speaking learners, enhancing their learning experience through a language they are comfortable with.'**
   String get m3ashedLongDescription;
 
-  /// Long description for the El-Gahrib in Biology project.
+  /// No description provided for @elGahribLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'El-Gahrib_in_Biology: App For Mr. Adel El-Gharib so his students can view videos and documents in Biology, chat with the teacher, comment on videos/documents, do exams and receive notifications.'**
   String get elGahribLongDescription;
 
-  /// Long description for the Egy Health Trip project.
+  /// No description provided for @egyHealthLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Egy-Health-Trip: An application for medical tourism in Egypt with many features such as tourist places, locations of treatment centers, booking examinations, advertisements, notifications, and various medical specialties.'**
   String get egyHealthLongDescription;
 
-  /// Long description for the Bio_Mahmoud_Eid project.
+  /// No description provided for @bioMahmoudLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio_Mahmoud_Eid: App for medical services/medical tourism with places, centers, booking examinations, notifications, and specialties.'**
   String get bioMahmoudLongDescription;
 
-  /// Long description for the CRM project.
+  /// No description provided for @crmLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'CRM: TabibSoft\'s organizational application for engineers, management, and everyone working in the company to know the required tasks and other things.'**
   String get crmLongDescription;
 
-  /// Long description for the Doctory Clinic project.
+  /// No description provided for @doctoryClinicLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctory Clinic: Custom app for clinics and hospitals (e.g., Dr. Uhud Abdel Azim – Pediatrics). Supports patient management, appointments, and medical services. Published with 1+ downloads, rated for Everyone.'**
   String get doctoryClinicLongDescription;
 
-  /// Long description for the Baby Hub project.
+  /// No description provided for @babyHubLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Hub: Newborn awareness app with chat, notifications, and social login. Provides educational content for new parents.'**
   String get babyHubLongDescription;
 
-  /// Long description for the El Najar project.
+  /// No description provided for @elNajarLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'El Najar: App for Bin Al-Najjar sales reps with PDF printing, cabinet management, inventory tracking, and more features for field operations.'**
   String get elNajarLongDescription;
 
-  /// Long description for the Spectra project.
+  /// No description provided for @spectraLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectra: App for Dr. Ehab Al-Imam Hospital with integrated chat, notifications, patient records, and appointment scheduling.'**
   String get spectraLongDescription;
 
-  /// Long description for the Stranger Biology project.
+  /// No description provided for @strangerBiologyLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Stranger Biology: Online education app for biology and chemistry with live videos, exams, interactive quizzes, and educational content.'**
   String get strangerBiologyLongDescription;
 
-  /// Long description for the Shifa Call project.
+  /// No description provided for @shifaCallLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifa Call: For Dr. Ahmed Dabour Hospitals – supports online consultation, booking, payments, video calls, and patient-doctor communication. Published with 5+ downloads, rated for 3+.'**
   String get shifaCallLongDescription;
 
-  /// Long description for the Doctors Shifa Call project.
+  /// No description provided for @doctorsShifaCallLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors Shifa Call: Companion app for doctors to manage appointments, schedules, patient interactions, and hospital workflows.'**
   String get doctorsShifaCallLongDescription;
 
-  /// Long description for the Graduation Project (Tilapia ML).
+  /// No description provided for @graduationProjectLongDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation Project (2022): A mobile application using Flutter and machine learning to detect and diagnose diseased tilapia fish using the phone\'s camera or previously captured images. Includes image processing and AI model integration.'**
   String get graduationProjectLongDescription;
 
-  /// Details for the M3ahed.com project (technologies and features).
+  /// No description provided for @m3ashedDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, Firebase\nFeatures: User authentication, real-time database, interactive lessons'**
   String get m3ashedDetails;
 
-  /// Details for the El-Gahrib in Biology project (technologies and features).
+  /// No description provided for @elGahribDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, SQLite\nFeatures: Offline support, interactive quizzes, video tutorials'**
   String get elGahribDetails;
 
-  /// Details for the CRM project (technologies and features).
+  /// No description provided for @crmDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, REST API\nFeatures: Customer management, analytics dashboard, task tracking'**
   String get crmDetails;
 
-  /// Details for the Egy Health Trip project (technologies and features).
+  /// No description provided for @egyHealthDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, Cloud Firestore\nFeatures: Appointment booking, health tracking, multilingual support'**
   String get egyHealthDetails;
 
-  /// Details for the Doctory Clinic project (technologies and features).
+  /// No description provided for @doctoryClinicDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, Firebase\nFeatures: Patient management, appointment booking, notifications'**
   String get doctoryClinicDetails;
 
-  /// Details for the Baby Hub project (technologies and features).
+  /// No description provided for @babyHubDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, Firebase\nFeatures: Social login, notifications, interactive chat'**
   String get babyHubDetails;
 
-  /// Details for the El Najar project (technologies and features).
+  /// No description provided for @elNajarDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, SQLite\nFeatures: PDF printing, inventory management, sales tracking'**
   String get elNajarDetails;
 
-  /// Details for the Spectra project (technologies and features).
+  /// No description provided for @spectraDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, Firebase\nFeatures: Integrated chat, notifications, appointment scheduling'**
   String get spectraDetails;
 
-  /// Details for the Stranger Biology project (technologies and features).
+  /// No description provided for @strangerBiologyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, WebSocket\nFeatures: Live videos, interactive quizzes, educational content'**
   String get strangerBiologyDetails;
 
-  /// Details for the Shifa Call project (technologies and features).
+  /// No description provided for @shifaCallDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, Firebase\nFeatures: Online consultations, booking, payments'**
   String get shifaCallDetails;
 
-  /// Details for the Doctors Shifa Call project (technologies and features).
+  /// No description provided for @doctorsShifaCallDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, REST API\nFeatures: Appointment management, schedule tracking, patient interaction'**
   String get doctorsShifaCallDetails;
 
-  /// Details for the Graduation Project (Tilapia ML) (technologies and features).
+  /// No description provided for @graduationProjectDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technologies: Flutter, TensorFlow Lite\nFeatures: Image processing, AI-based diagnosis'**
   String get graduationProjectDetails;
 
-  /// The label for the project details section.
+  /// No description provided for @projectDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Details'**
   String get projectDetails;
 
-  /// The label for light mode theme.
+  /// No description provided for @lightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Mode'**
   String get lightMode;
 
-  /// The label for dark mode theme.
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
   String get darkMode;
+
+  /// No description provided for @portfolioVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio visits'**
+  String get portfolioVisits;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -267,7 +439,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
