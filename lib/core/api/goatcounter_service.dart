@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 class GoatCounterService {
   static const _counterBaseUrl =
       'https://ahmedelshora.goatcounter.com/counter/';
-  static const _portfolioPath = '/elshora-portfolio';
+  static const _portfolioPath = 'TOTAL';
 
   Future<String?> fetchPortfolioCount() async {
     final endpoint = Uri.parse(

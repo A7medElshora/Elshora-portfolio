@@ -47733,7 +47733,7 @@ $S:133}
 A.aeB.prototype={
 AT(){var s=0,r=A.I(t.ob),q,p=2,o=[],n,m,l,k,j,i,h
 var $async$AT=A.E(function(a,b){if(a===1){o.push(b)
-s=p}for(;;)switch(s){case 0:i=A.e2("https://ahmedelshora.goatcounter.com/counter/"+A.yb(2,"/elshora-portfolio",B.ae,!1)+".json",0,null)
+s=p}for(;;)switch(s){case 0:i=A.e2("https://ahmedelshora.goatcounter.com/counter/"+A.yb(2,"TOTAL",B.ae,!1)+".json",0,null)
 p=4
 s=7
 return A.L(A.b62(i).LS(B.N5),$async$AT)
