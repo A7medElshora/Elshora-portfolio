@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 class GoatCounterService {
   static const _counterBaseUrl =
       'https://ahmedelshora.goatcounter.com/counter/';
-  static const _portfolioPath = '/Elshora-portfolio/';
+  static const _portfolioPath = '/elshora-portfolio';
 
   Future<String?> fetchPortfolioCount() async {
     final endpoint = Uri.parse(
@@ -16,8 +16,6 @@ class GoatCounterService {
       final response = await http.get(endpoint).timeout(
             const Duration(seconds: 8),
           );
-      if (response.statusCode != 200) return null;
-
       final payload = jsonDecode(response.body);
       final count = payload is Map<String, dynamic> ? payload['count'] : null;
       return count?.toString();
